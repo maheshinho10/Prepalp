@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrepLab</title>
-<meta name="claude:search" content="PrepLab, built by Mahesh, is an IT interview-preparation lab styled like a code editor. Pick a role such as frontend, backend, full stack, DevOps, data, AI, mobile, security or QA to see interview rounds, a study path and a question bank with model answers. Lessons cover DSA, CS fundamentals, web, cloud, AI and HR with animated diagrams, highlighted code, quizzes and mini projects.">
+<meta name="claude:search" content="PrepLab, built by Mahesh, is an IT interview-preparation lab styled like a code editor. Pick a role such as frontend, backend, full stack, DevOps, data, AI, mobile, security or QA to see interview rounds, a study path and a question bank with model answers. Lessons cover DSA, CS fundamentals, web, mobile releases, data and MLOps, cloud, AI agents and HR with animated diagrams, highlighted code, quizzes and mini projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -208,6 +208,10 @@ details p{margin:8px 0 0 18px;color:var(--mut)}
 <script src="base.js"></script>
 <script src="more.js"></script>
 <script src="roles.js"></script>
+<script src="extra3.js"></script>
+<script src="extra4.js"></script>
+<script src="extra5.js"></script>
+<script src="extra6.js"></script>
 <script>
 {
 const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
@@ -216,11 +220,17 @@ const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
 const X2=window.STACK_EXTRA2||{};(X2.tracks||[]).forEach(tr=>T.push(tr));
 const ORD=X2.order||X.order;if(ORD)T.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const PR=Object.assign({},X.practice||{},X2.practice||{}),ROLES=X2.roles||[];
+for(const X3 of [window.STACK_EXTRA3||{},window.STACK_EXTRA4||{},window.STACK_EXTRA5||{},window.STACK_EXTRA6||{}]){
+(X3.tracks||[]).forEach(t=>T.push(t));Object.assign(PR,X3.practice||{});(X3.roles||[]).forEach(r=>ROLES.push(r));
+(X3.lessons||[]).forEach(([tid,after,ls])=>{const tr=T.find(t=>t.id===tid);if(!tr)return;const i=after?tr.lessons.findIndex(l=>l.id===after):-1;if(i>=0)tr.lessons.splice(i+1,0,...ls);else tr.lessons.push(...ls)});
+Object.entries(X3.practiceAdd||{}).forEach(([k,v])=>{const p=PR[k];if(!p)return;if(v.quiz)p.quiz=p.quiz.concat(v.quiz);if(v.iq)p.iq=p.iq.concat(v.iq)});
+Object.entries(X3.roleAdd||{}).forEach(([k,v])=>{const r=ROLES.find(x=>x.id===k);if(!r)return;if(v.path)r.path=v.path;if(v.name)r.name=v.name;if(v.about)r.about=v.about;if(v.q)r.q=r.q.concat(v.q)});}
+{const O5=(window.STACK_EXTRA6||{}).order||(window.STACK_EXTRA5||{}).order;if(O5)T.sort((a,b)=>O5.indexOf(a.id)-O5.indexOf(b.id));}
 const ALL=[];T.forEach(tr=>tr.lessons.forEach(l=>{l.tr=tr;ALL.push(l)}));
 const TOTAL=ALL.reduce((a,l)=>a+l.steps.length,0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const fname=l=>slug(l.title).slice(0,28)+'.md';
+const fname=l=>slug(l.title).slice(0,28).replace(/-+$/,'')+'.md';
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -271,7 +281,7 @@ function parse(){
  const rm=h.match(/^#role-([a-z]+)$/);if(rm){const r=ROLES.find(x=>x.id===rm[1]);if(r){mode='role';RO=r;return}}
  const pm=location.hash.match(/^#practice-([a-z]+)$/);
  if(pm){const tr=T.find(t=>t.id===pm[1]);if(tr&&PR[tr.id]){mode='practice';PT=tr;return}}
- const m=location.hash.match(/^#([a-z]+-[a-z]+)-(\d+)$/);
+ const m=location.hash.match(/^#([a-z0-9]+-[a-z0-9]+)-(\d+)$/);
  if(m){const l=ALL.find(x=>x.id===m[1]);if(l){L=l;S=Math.min(Math.max(+m[2]-1,0),l.steps.length-1);return}}
  L=ALL[0];S=0;
 }
