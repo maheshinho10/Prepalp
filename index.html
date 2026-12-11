@@ -212,6 +212,7 @@ details p{margin:8px 0 0 18px;color:var(--mut)}
 <script src="extra4.js"></script>
 <script src="extra5.js"></script>
 <script src="extra6.js"></script>
+<script src="extra7.js"></script>
 <script>
 {
 const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
@@ -220,7 +221,7 @@ const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
 const X2=window.STACK_EXTRA2||{};(X2.tracks||[]).forEach(tr=>T.push(tr));
 const ORD=X2.order||X.order;if(ORD)T.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const PR=Object.assign({},X.practice||{},X2.practice||{}),ROLES=X2.roles||[];
-for(const X3 of [window.STACK_EXTRA3||{},window.STACK_EXTRA4||{},window.STACK_EXTRA5||{},window.STACK_EXTRA6||{}]){
+for(const X3 of [window.STACK_EXTRA3||{},window.STACK_EXTRA4||{},window.STACK_EXTRA5||{},window.STACK_EXTRA6||{},window.STACK_EXTRA7||{}]){
 (X3.tracks||[]).forEach(t=>T.push(t));Object.assign(PR,X3.practice||{});(X3.roles||[]).forEach(r=>ROLES.push(r));
 (X3.lessons||[]).forEach(([tid,after,ls])=>{const tr=T.find(t=>t.id===tid);if(!tr)return;const i=after?tr.lessons.findIndex(l=>l.id===after):-1;if(i>=0)tr.lessons.splice(i+1,0,...ls);else tr.lessons.push(...ls)});
 Object.entries(X3.practiceAdd||{}).forEach(([k,v])=>{const p=PR[k];if(!p)return;if(v.quiz)p.quiz=p.quiz.concat(v.quiz);if(v.iq)p.iq=p.iq.concat(v.iq)});

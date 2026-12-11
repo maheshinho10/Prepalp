@@ -1,7 +1,7 @@
 # PrepLab
 
 Interactive course: from the internet to AI agents.
-Static site: `index.html` + `base.js` + `more.js` + `roles.js` + `extra3.js` + `extra4.js` + `extra5.js` + `extra6.js` (no build step needed).
+Static site: `index.html` + `base.js` + `more.js` + `roles.js` + `extra3.js` + `extra4.js` + `extra5.js` + `extra6.js` + `extra7.js` (no build step needed).
 
 ## Deploy to Vercel (GitHub)
 1. Create a new GitHub repository and upload these files.
