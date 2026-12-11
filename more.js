@@ -275,7 +275,7 @@ cosine(embed("refund"), embed("money back"))   # high`},
 {t:'Where embeddings are used',d:'Embeddings power semantic search, RAG, recommendations ("similar products"), duplicate detection and grouping documents by topic.',hi:['use'],path:['sp','use'],w:['Search by meaning, not keywords.','RAG retrieves context with them.','Clustering finds topics automatically.'],n:[['Search','semantic'],['AI apps','RAG'],['Shops','recommendations']]}
 ]},
 {id:'gen-voice',title:'AI voice assistants',
-nodes:{mic:[0,1,'Microphone','your voice'],vad:[1,0,'Turn detection','who is talking'],stt:[1,1,'Speech-to-text','audio → words'],llm:[2,1,'LLM','understands · replies'],tts:[3,1,'Text-to-speech','words → audio'],spk:[4,1,'Speaker','AI voice']},
+nodes:{mic:[0,1,'Microphone','your voice'],vad:[1,0,'Turn detection','who is talking'],stt:[1,1,'Speech-to-text','audio → words'],llm:[2,1,'LLM','understands'],tts:[3,1,'Text-to-speech','words → audio'],spk:[4,1,'Speaker','AI voice']},
 edges:[['mic','vad'],['vad','stt'],['mic','stt'],['stt','llm'],['llm','tts'],['tts','spk']],
 steps:[
 {t:'Speech becomes text',d:'A speech-to-text model (such as Whisper-style models) turns audio into a spectrogram, a picture of sound, and transcribes it into words, handling accents and background noise.',hi:['mic','stt'],path:['mic','stt'],w:['Audio → spectrogram → text.','Works in many languages.','Streaming gives words while you speak.'],n:[['Input','audio'],['Output','text'],['Mode','streaming']]},

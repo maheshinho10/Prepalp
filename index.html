@@ -47,7 +47,8 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 .tree .fold{font-weight:500}
 .tree .fold .ch{width:12px;color:var(--mut);flex:none;font-size:10px}
 .tree .fold .n{font:12px "Geist Mono",monospace;color:var(--mut)}
-.tree .fold .ct{margin-left:auto;font:11px "Geist Mono",monospace;color:var(--mut)}
+.tree .fold .fn{flex:1;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
+.tree .fold .ct{flex:none;margin-left:auto;font:11px "Geist Mono",monospace;color:var(--mut)}
 .tree .file{padding-left:30px;color:var(--mut)}
 .tree .file .fi{width:8px;height:8px;border-radius:2px;flex:none}
 .tree .file span{overflow:hidden;text-overflow:ellipsis}
@@ -144,6 +145,21 @@ h2{font:600 19px/1.3 Geist,sans-serif;margin:34px 0 12px;display:flex;align-item
 .qn{color:var(--tc);font-size:12px;margin-right:4px}
 details.pick{background:var(--tct);margin:0 -18px;padding-left:18px;padding-right:18px}
 @media(max-width:640px){.row .rm{display:none}.rounds{grid-template-columns:minmax(0,1fr)}}
+/* mock interview */
+.mockcta{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--tc);background:var(--tct);border-radius:8px;padding:14px 16px;margin-top:18px}
+.mockcta b{display:block;font-size:16px}.mockcta span{color:var(--mut);font-size:14px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0 8px;font-size:13px;color:var(--mut)}
+.mtime{font-size:22px;color:var(--ink);font-weight:500}
+.mtrack{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:22px}.mtrack i{display:block;height:100%;background:var(--tc);transition:width 1s linear}
+h1.mq{font-size:clamp(24px,3vw,32px);max-width:46ch}
+.mans{color:var(--ink)!important;font-size:16px;margin:0!important}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mbtn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-size:13px}.mbtn:hover{background:var(--hov)}
+.mrate{height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);font-weight:500}
+.mrate.g:hover,.mscore .g b{color:light-dark(#1d7a3a,#7fd49a)}.mrate.p:hover,.mscore .p b{color:light-dark(#a16207,#f2c46b)}.mrate.m:hover,.mscore .m b{color:light-dark(#c2362b,#f28b82)}
+.mrate:hover{border-color:var(--tc)}
+.mscore{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 6px;font-size:14px;color:var(--mut)}.mscore b{font-size:28px;margin-right:6px}
+@media(prefers-reduced-motion:reduce){.mtrack i{transition:none}}
 /* practice */
 .runner{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:18px}
 .rhead{display:flex;justify-content:space-between;align-items:center;background:var(--bar);padding:8px 14px;font:12.5px "Geist Mono",monospace;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
@@ -213,6 +229,10 @@ details p{margin:8px 0 0 18px;color:var(--mut)}
 <script src="extra5.js"></script>
 <script src="extra6.js"></script>
 <script src="extra7.js"></script>
+<script src="extra8.js"></script>
+<script src="extra9.js"></script>
+<script src="extra10.js"></script>
+<script src="extra11.js"></script>
 <script>
 {
 const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
@@ -221,12 +241,12 @@ const T=window.BASE_T||[],X=window.STACK_EXTRA||{};
 const X2=window.STACK_EXTRA2||{};(X2.tracks||[]).forEach(tr=>T.push(tr));
 const ORD=X2.order||X.order;if(ORD)T.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const PR=Object.assign({},X.practice||{},X2.practice||{}),ROLES=X2.roles||[];
-for(const X3 of [window.STACK_EXTRA3||{},window.STACK_EXTRA4||{},window.STACK_EXTRA5||{},window.STACK_EXTRA6||{},window.STACK_EXTRA7||{}]){
+for(const X3 of [3,4,5,6,7,8,9,10,11].map(n=>window['STACK_EXTRA'+n]||{})){
 (X3.tracks||[]).forEach(t=>T.push(t));Object.assign(PR,X3.practice||{});(X3.roles||[]).forEach(r=>ROLES.push(r));
 (X3.lessons||[]).forEach(([tid,after,ls])=>{const tr=T.find(t=>t.id===tid);if(!tr)return;const i=after?tr.lessons.findIndex(l=>l.id===after):-1;if(i>=0)tr.lessons.splice(i+1,0,...ls);else tr.lessons.push(...ls)});
 Object.entries(X3.practiceAdd||{}).forEach(([k,v])=>{const p=PR[k];if(!p)return;if(v.quiz)p.quiz=p.quiz.concat(v.quiz);if(v.iq)p.iq=p.iq.concat(v.iq)});
 Object.entries(X3.roleAdd||{}).forEach(([k,v])=>{const r=ROLES.find(x=>x.id===k);if(!r)return;if(v.path)r.path=v.path;if(v.name)r.name=v.name;if(v.about)r.about=v.about;if(v.q)r.q=r.q.concat(v.q)});}
-{const O5=(window.STACK_EXTRA6||{}).order||(window.STACK_EXTRA5||{}).order;if(O5)T.sort((a,b)=>O5.indexOf(a.id)-O5.indexOf(b.id));}
+{const O5=[11,10,9,8,6,5].map(n=>(window['STACK_EXTRA'+n]||{}).order).find(Boolean);if(O5)T.sort((a,b)=>O5.indexOf(a.id)-O5.indexOf(b.id));}
 const ALL=[];T.forEach(tr=>tr.lessons.forEach(l=>{l.tr=tr;ALL.push(l)}));
 const TOTAL=ALL.reduce((a,l)=>a+l.steps.length,0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -280,6 +300,7 @@ function parse(){
  const h=location.hash;
  if(!h||h==='#home'){mode='home';return}
  const rm=h.match(/^#role-([a-z]+)$/);if(rm){const r=ROLES.find(x=>x.id===rm[1]);if(r){mode='role';RO=r;return}}
+ const mk=h.match(/^#mock-([a-z]+)$/);if(mk){const r=ROLES.find(x=>x.id===mk[1]);if(r){mode='mock';RO=r;return}}
  const pm=location.hash.match(/^#practice-([a-z]+)$/);
  if(pm){const tr=T.find(t=>t.id===pm[1]);if(tr&&PR[tr.id]){mode='practice';PT=tr;return}}
  const m=location.hash.match(/^#([a-z0-9]+-[a-z0-9]+)-(\d+)$/);
@@ -289,7 +310,7 @@ function parse(){
 const go=(l,s)=>{const h='#'+l.id+'-'+(s+1);if(location.hash===h)show();else location.hash=h};
 function next(){if(S<L.steps.length-1)go(L,S+1);else{const i=ALL.indexOf(L);if(i<ALL.length-1)go(ALL[i+1],0);else{playing=false;show()}}}
 function prev(){if(S>0)go(L,S-1);else{const i=ALL.indexOf(L);if(i>0)go(ALL[i-1],ALL[i-1].steps.length-1)}}
-const curTrack=()=>mode==='practice'?PT:mode==='role'?RO:mode==='home'?{name:'home',hue:'#2f6fdf'}:L.tr;
+const curTrack=()=>mode==='practice'?PT:(mode==='role'||mode==='mock')?RO:mode==='home'?{name:'home',hue:'#2f6fdf'}:L.tr;
 
 function renderTree(){
  const q=query.toLowerCase(),ct=curTrack();
@@ -303,18 +324,19 @@ function renderTree(){
   if(!ls.length)return'';
   const tot=tr.lessons.reduce((a,l)=>a+l.steps.length,0),done=tr.lessons.reduce((a,l)=>a+l.steps.filter((s,i)=>seen.has(l.id+'-'+i)).length,0);
   const open=q||openT.has(tr.id)||tr===ct;
-  return '<button class="fold" data-t="'+tr.id+'" aria-expanded="'+!!open+'"><span class="ch">'+(open?'▾':'▸')+'</span><span class="n">'+String(ti+1).padStart(2,'0')+'</span>'+esc(slug(tr.name))+'<span class="ct">'+done+'/'+tot+'</span></button>'+
+  return '<button class="fold" data-t="'+tr.id+'" aria-expanded="'+!!open+'"><span class="ch">'+(open?'▾':'▸')+'</span><span class="n">'+String(ti+1).padStart(2,'0')+'</span><span class="fn">'+esc(slug(tr.name))+'</span><span class="ct">'+done+'/'+tot+'</span></button>'+
   (open?ls.map(l=>'<button class="file'+(mode==='learn'&&l===L?' on':'')+'" data-l="'+l.id+'" title="'+esc(l.title)+'"><i class="fi" style="background:'+tr.hue+'"></i><span>'+esc(fname(l))+'</span></button>').join('')+
    (PR[tr.id]&&!q?'<button class="file prac'+(mode==='practice'&&PT===tr?' on':'')+'" data-p="'+tr.id+'"><i class="fi" style="background:'+tr.hue+';border-radius:50%"></i><span>practice.test</span></button>':''):'');
  }).join('')||(rs.length?'':'<p style="padding:8px 14px;color:var(--mut);font-size:13px">No lessons match “'+esc(query)+'”.</p>');
  $('#outline').innerHTML=mode==='home'?'<div class="sec"><span>Outline</span></div><button data-jump="h-roles"><b>01</b>Pick your role</button><button data-jump="h-tracks"><b>02</b>All tracks</button><button data-jump="h-how"><b>03</b>How to prepare</button>':
+  mode==='mock'&&MK?'<div class="sec"><span>Mock interview</span><span class="mono">'+Math.min(MK.i+1,MK.qs.length)+'/'+MK.qs.length+'</span></div>'+MK.qs.map((q,i)=>'<button class="'+(i===MK.i?'on':'')+'" disabled><b>'+String(i+1).padStart(2,'0')+'</b>'+(i<MK.i?esc(q[0]):'Question '+(i+1))+(MK.r[i]?'<span class="ok">'+({good:'✓',part:'~',miss:'✗'})[MK.r[i]]+'</span>':'')+'</button>').join(''):
   mode==='role'?'<div class="sec"><span>Outline</span></div><button data-jump="r-rounds"><b>01</b>Interview rounds</button><button data-jump="r-path"><b>02</b>Study path</button><button data-jump="r-q"><b>03</b>Question bank</button>':
   mode==='learn'?'<div class="sec"><span>Outline</span><span class="mono">'+(S+1)+'/'+L.steps.length+'</span></div>'+
   L.steps.map((s,i)=>'<button class="'+(i===S?'on':'')+'" data-s="'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+esc(s.t)+(seen.has(L.id+'-'+i)&&i!==S?'<span class="ok">✓</span>':'')+'</button>').join(''):
   '<div class="sec"><span>Outline</span></div><button data-jump="quiz"><b>01</b>Quiz</button><button data-jump="proj"><b>02</b>Mini project</button><button data-jump="iq"><b>03</b>Interview questions</button>';
 }
 
-const curKey=()=>mode==='practice'?'p:'+PT.id:mode==='role'?'r:'+RO.id:mode==='home'?'h:home':'l:'+L.id;
+const curKey=()=>mode==='practice'?'p:'+PT.id:(mode==='role'||mode==='mock')?'r:'+RO.id:mode==='home'?'h:home':'l:'+L.id;
 const keyHash=k=>{const[t,id]=k.split(':');return t==='h'?'#home':t==='r'?'#role-'+id:t==='p'?'#practice-'+id:'#'+id+'-1'};
 function renderTabs(){
  const key=curKey();
@@ -327,7 +349,7 @@ function renderTabs(){
 
 function renderStatus(){
  const tr=curTrack(),pct=Math.round(seen.size/TOTAL*100);
- $('#status').innerHTML='<span>● '+esc(slug(tr.name))+'</span>'+(mode==='learn'?'<span class="step">step '+(S+1)+'/'+L.steps.length+'</span>':'<span class="step">'+(mode==='role'?'role':mode==='home'?'start here':'practice')+'</span>')+
+ $('#status').innerHTML='<span>● '+esc(slug(tr.name))+'</span>'+(mode==='learn'?'<span class="step">step '+(S+1)+'/'+L.steps.length+'</span>':'<span class="step">'+(mode==='role'?'role':mode==='mock'?'mock interview':mode==='home'?'start here':'practice')+'</span>')+
  '<span class="r"><span class="hide">← → step · space play · ctrl k search</span><span>✓ '+seen.size+'/'+TOTAL+'<span class="hide"> ('+pct+'%)</span></span><a class="dev" href="https://www.linkedin.com/in/maheshdharma/" target="_blank" rel="noopener" title="Mahesh on LinkedIn"><span class="hide">Built by&nbsp;</span>Mahesh · LinkedIn ↗</a></span>';
 }
 
@@ -364,6 +386,35 @@ function renderPractice(){
  '<div class="md" id="iq"><div class="rhead"><span>interview/questions.md</span><span>'+P.iq.length+' questions</span></div><div class="in">'+P.iq.map(x=>'<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'</div></div>';
 }
 
+let MK=null,mockTimer=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startMock(r,only){
+ const pool=only||r.q.concat(...r.path.filter(p=>p.startsWith('p:')).map(p=>(PR[p.slice(2)]||{iq:[]}).iq));
+ const seenQ=new Set(),uniq=pool.filter(q=>!seenQ.has(q[0])&&seenQ.add(q[0]));
+ MK={role:r,qs:shuffle(uniq).slice(0,5),i:0,left:120,rev:false,r:[]};
+}
+function tickMock(){if(!MK||MK.rev)return;MK.left=Math.max(0,MK.left-1);const t=$('#mt'),bar=$('#mbar');
+ if(t)t.textContent=Math.floor(MK.left/60)+':'+String(MK.left%60).padStart(2,'0');if(bar)bar.style.width=(MK.left/120*100)+'%';
+ if(MK.left===0){MK.rev=true;renderMock()}}
+function renderMock(){
+ clearInterval(mockTimer);const r=RO,n=MK.qs.length;
+ $('#crumbs').innerHTML='<span class="path mono">roles › '+esc(slug(r.name))+'.role › <b>mock-interview</b></span>';
+ if(MK.i>=n){const c={good:0,part:0,miss:0};MK.r.forEach(x=>c[x]++);const miss=MK.qs.filter((q,i)=>MK.r[i]!=='good');
+  $('#main').innerHTML='<div class="kicker">mock interview / '+esc(slug(r.name))+'</div><h1>Mock interview complete</h1><p class="lead">Be honest with the ratings: the questions you missed are the ones worth practising again.</p>'+
+  '<div class="mscore mono"><span class="g"><b>'+c.good+'</b> nailed it</span><span class="p"><b>'+c.part+'</b> partly</span><span class="m"><b>'+c.miss+'</b> missed</span></div>'+
+  '<div class="md"><div class="in">'+MK.qs.map((q,i)=>'<details><summary><span class="mono qn">'+({good:'✓',part:'~',miss:'✗'})[MK.r[i]]+'</span> '+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div></div>'+
+  '<div class="mact">'+(miss.length?'<button class="rnd" id="mretry">Retry the '+miss.length+' not nailed</button>':'')+'<button class="mbtn" id="mnew">New mock interview</button><button class="mbtn" data-r="'+r.id+'">Back to role</button></div>';
+  return}
+ const q=MK.qs[MK.i];
+ $('#main').innerHTML='<div class="kicker">mock interview / '+esc(slug(r.name))+'</div>'+
+ '<div class="mhead"><span class="mono">Question '+(MK.i+1)+' of '+n+'</span><span class="mono mtime"><span id="mt">'+Math.floor(MK.left/60)+':'+String(MK.left%60).padStart(2,'0')+'</span></span></div>'+
+ '<div class="mtrack"><i id="mbar" style="width:'+(MK.left/120*100)+'%"></i></div>'+
+ '<h1 class="mq">'+esc(q[0])+'</h1>'+
+ (MK.rev?'<div class="md"><div class="rhead"><span>model answer</span><span>'+(MK.left===0?'time is up':'revealed')+'</span></div><div class="in"><p class="mans">'+esc(q[1])+'</p></div></div>'+
+   '<p class="hint" style="margin-top:16px">How did your answer compare?</p><div class="mact"><button class="mrate g" data-rate="good">Nailed it</button><button class="mrate p" data-rate="part">Partly</button><button class="mrate m" data-rate="miss">Missed it</button></div>'
+  :'<p class="lead">Answer out loud as if you were in the interview. Structure first, then detail.</p><div class="mact"><button class="rnd" id="mrev">Reveal model answer</button><button class="mbtn" id="mskip">Skip</button></div>');
+ if(!MK.rev&&!RM)mockTimer=setInterval(tickMock,1000);else if(!MK.rev)mockTimer=setInterval(tickMock,1000);
+}
 const lessonProg=l=>l.steps.filter((s,i)=>seen.has(l.id+'-'+i)).length;
 function rolePath(r){return r.path.map(p=>{if(p.startsWith('p:')){const tr=T.find(t=>t.id===p.slice(2));return{kind:'p',id:tr.id,title:tr.name+' practice',sub:'quiz · project · interview',hue:tr.hue,done:0,tot:0}}
  const l=ALL.find(x=>x.id===p);return{kind:'l',id:l.id,title:l.title,sub:l.tr.name,hue:l.tr.hue,done:lessonProg(l),tot:l.steps.length}})}
@@ -383,9 +434,10 @@ function renderRole(){
  $('#crumbs').innerHTML='<span class="path mono">roles › <b>'+esc(slug(r.name))+'.role</b></span>';
  $('#main').innerHTML='<div class="kicker">role / '+esc(slug(r.name))+'</div><h1>'+esc(r.name)+' interview prep</h1><p class="lead">'+esc(r.about)+'</p>'+
  '<div class="stats mono"><span><b>'+ls.length+'</b> lessons</span><span><b>'+r.q.length+'</b> questions</span><span><b>'+Math.round(d/t*100)+'%</b> of path done</span></div>'+
+ '<div class="mockcta"><div><b>Mock interview</b><span>5 random questions · 2 minutes each · answer out loud, then compare with the model answer.</span></div><button class="rnd" data-mock="1">Start mock interview</button></div>'+
  '<h2 id="r-rounds">Typical interview rounds</h2><ol class="rounds">'+r.rounds.map((x,i)=>'<li><span class="mono">round '+(i+1)+'</span>'+esc(x)+'</li>').join('')+'</ol>'+
  '<h2 id="r-path">Study path</h2><div class="list">'+ps.map((x,i)=>'<button class="row sm" '+(x.kind==='p'?'data-p="'+x.id+'"':'data-open="'+x.id+'"')+'><span class="mono num">'+String(i+1).padStart(2,'0')+'</span><i style="background:'+x.hue+(x.kind==='p'?';border-radius:50%':'')+'"></i><span class="rt"><b>'+esc(x.title)+'</b><span>'+esc(x.sub)+'</span></span><span class="rm mono">'+(x.kind==='p'?'practice':x.done===x.tot?'✓ done':x.done+'/'+x.tot)+'</span></button>').join('')+'</div>'+
- '<h2 id="r-q">Question bank <button class="rnd" id="rnd">Random question</button></h2><p class="hint">Mock interview: pick a random question, answer it out loud, then open it to compare.</p><div class="md"><div class="in">'+r.q.map((x,i)=>'<details><summary><span class="mono qn">Q'+(i+1)+'</span> '+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'</div></div>';
+ '<h2 id="r-q">Question bank <button class="rnd" id="rnd">Random question</button></h2><p class="hint">Pick a random question, answer it out loud, then open it to compare.</p><div class="md"><div class="in">'+r.q.map((x,i)=>'<details><summary><span class="mono qn">Q'+(i+1)+'</span> '+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'</div></div>';
 }
 function drawFig(){
  const fig=$('#fig'),svg=$('#svg');if(!fig)return;
@@ -426,8 +478,9 @@ const ro=new ResizeObserver(()=>{if(mode==='learn')drawFig()});
 function show(){
  const was=mode==='practice'?PT:null;parse();
  document.documentElement.style.setProperty('--tc',curTrack().hue);
- clearTimeout(timer);
- if(mode==='home'||mode==='role'){playing=false;mode==='home'?renderHome():renderRole()}
+ clearTimeout(timer);if(mode!=='mock')clearInterval(mockTimer);
+ if(mode==='mock'){playing=false;if(!MK||MK.role!==RO)startMock(RO);renderMock()}
+ else if(mode==='home'||mode==='role'){if(mode==='role')MK=null;playing=false;mode==='home'?renderHome():renderRole()}
  else if(mode==='practice'){if(was!==PT){qa={};qp={}}playing=false;renderPractice()}
  else{seen.add(L.id+'-'+S);save('stacklab-seen',[...seen]);t0=performance.now();renderLearn();if(playing)timer=setTimeout(next,9000)}
  renderTree();renderTabs();renderStatus();
@@ -449,6 +502,13 @@ $('#crumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(b.id==='pv')prev();else if(b.id==='nx')next();else if(b.id==='pl'){playing=!playing;show()}});
 $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.r){location.hash='#role-'+b.dataset.r;$('#scroll').scrollTop=0;return}
+ if(b.dataset.mock){MK=null;location.hash='#mock-'+RO.id;$('#scroll').scrollTop=0;return}
+ if(mode==='mock'&&MK){
+  if(b.id==='mrev'){MK.rev=true;renderMock();renderTree();return}
+  if(b.id==='mskip'||b.dataset.rate){MK.r[MK.i]=b.dataset.rate||'miss';MK.i++;MK.left=120;MK.rev=false;renderMock();renderTree();$('#scroll').scrollTop=0;return}
+  if(b.id==='mnew'){startMock(RO);renderMock();renderTree();return}
+  if(b.id==='mretry'){const miss=MK.qs.filter((q,i)=>MK.r[i]!=='good');startMock(RO,miss);renderMock();renderTree();return}
+ }
  if(b.dataset.open){const l=ALL.find(x=>x.id===b.dataset.open);if(l){go(l,0);$('#scroll').scrollTop=0}return}
  if(b.id==='rnd'){const ds=[...document.querySelectorAll('#r-q details')];ds.forEach(d=>{d.open=false;d.classList.remove('pick')});const d=ds[Math.floor(Math.random()*ds.length)];if(d){d.classList.add('pick');d.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});d.querySelector('summary').focus()}return}
  if(mode==='practice'){

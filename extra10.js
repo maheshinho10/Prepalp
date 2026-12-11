@@ -1,0 +1,155 @@
+window.STACK_EXTRA10 = {
+practiceAdd:{
+fd:{quiz:[
+['Which address range is private (not routed on the internet)?',['8.8.8.0/24','192.168.0.0/16','1.1.1.0/24','203.0.113.0/24'],1,'10.x, 172.16–31.x and 192.168.x are private.'],
+['What does a router mainly do?',['Store web pages','Forward packets between networks','Encrypt passwords','Compile code'],1,'Switches work within a network; routers connect networks.'],
+['Which command shows the route packets take to a host?',['ping','traceroute','chmod','git log'],1,'tracert on Windows.'],
+['chmod 755 gives others…',['No access','Read and execute','Read, write, execute','Write only'],1,'7 = rwx for owner, 5 = r-x for group and others.'],
+['Safe way to undo a commit already pushed to a shared branch?',['git reset --hard','git revert','Delete the repo','git stash'],1,'revert adds a new commit that undoes the change.'],
+['Which command can recover a commit you "lost" after a reset?',['git reflog','git init','git clone','git status'],0,'reflog records where HEAD has been.']]},
+cs:{quiz:[
+['A deadlock needs which condition, among others?',['Fast CPUs','Circular wait','Many users','Small memory'],1,'Plus mutual exclusion, hold and wait, no preemption.'],
+['Which normal form removes repeating groups (one value per cell)?',['1NF','2NF','3NF','BCNF'],0,'1NF is the first step.'],
+['A LEFT JOIN returns…',['Only matching rows','All left rows plus matches from the right','All right rows only','A cartesian product'],1,'Unmatched right columns are NULL.'],
+['Port 443 is used by…',['SSH','HTTPS','DNS','SMTP'],1,'22 SSH, 53 DNS, 25 SMTP.'],
+['Which SOLID principle says a class should have one reason to change?',['Open/closed','Single responsibility','Liskov substitution','Dependency inversion'],1,'Keep classes focused.'],
+['Polymorphism means…',['Hiding data','One interface, many implementations','Copying objects','Using many threads'],1,'Same call, different behaviour.']]},
+dsa:{quiz:[
+['Two Sum with a hash map runs in…',['O(n²)','O(n log n)','O(n)','O(1)'],2,'One pass with O(1) lookups.'],
+['Which structure is LIFO?',['Queue','Stack','Heap','Graph'],1,'Last in, first out.'],
+['In-order traversal of a BST gives…',['Random order','Sorted order','Reverse insertion order','Level order'],1,'Left, node, right.'],
+['Detecting a cycle in a linked list with O(1) memory uses…',['A hash set','Fast and slow pointers','Sorting','Recursion only'],1,'Floyd’s tortoise and hare.'],
+['Dijkstra’s algorithm needs…',['Negative edges','Non-negative edge weights','A sorted array','No graph'],1,'Use Bellman–Ford for negative weights.'],
+['Memoisation turns naive Fibonacci from O(2ⁿ) into…',['O(n²)','O(n)','O(log n)','O(1)'],1,'Each state computed once.']]},
+fe:{quiz:[
+['What prints first? console.log("A"); setTimeout(()=>console.log("B")); Promise.resolve().then(()=>console.log("C"));',['A','B','C','All at once'],0,'Sync first: A, then microtask C, then task B.'],
+['TypeScript types exist…',['At runtime only','At compile time and are removed in the output','Only in Node','Only in Angular'],1,'The output is plain JavaScript.'],
+['Which TypeScript utility makes all fields optional?',['Pick','Omit','Partial','Record'],2,'Partial<T>.'],
+['In Angular, HttpClient methods return…',['Promises','Observables','Arrays','Callbacks'],1,'Use RxJS operators or the async pipe.'],
+['Which RxJS operator cancels the previous request in a search box?',['map','switchMap','filter','tap'],1,'Only the latest query matters.'],
+['Which metric measures how fast the main content appears?',['CLS','INP','LCP','TTL'],2,'Largest Contentful Paint; target under 2.5 s.']]},
+ux:{quiz:[
+['Usability testing mainly involves…',['Asking users what colours they like','Watching users try real tasks','Reading analytics only','Code reviews'],1,'Observe behaviour, not opinions.'],
+['A design token is…',['A login credential','A named design value like a colour or spacing','A Figma plugin','A font file'],1,'Tokens keep design and code consistent.'],
+['Which is NOT one of Nielsen’s heuristics?',['Visibility of system status','Error prevention','Use bright colours','Consistency and standards'],2,'There is no colour rule.'],
+['Never rely on colour alone because…',['It is expensive','Colour-blind users may miss the meaning','Browsers ignore it','It slows the page'],1,'Add text or icons too.'],
+['"How might we…" questions are used during…',['Deployment','Ideation','Testing code','Billing'],1,'They frame problems as opportunities.'],
+['A prototype is mainly for…',['Production use','Testing flows before building','Storing data','SEO'],1,'Cheap to change, quick to learn.']]},
+be:{quiz:[
+['In Node.js, what blocks every request?',['Awaiting a database call','A long synchronous loop','Reading a request body','Sending JSON'],1,'CPU work on the main thread freezes the event loop.'],
+['In MongoDB, embed when data is…',['Shared by many documents','Read together and bounded in size','Growing without limit','Updated independently'],1,'Otherwise reference it.'],
+['ASP.NET Core lifetime for a DbContext?',['Singleton','Scoped','Transient','Static'],1,'One per request.'],
+['Which status code means "Too Many Requests"?',['400','401','429','503'],2,'Return it from rate limiting.']]},
+py:{quiz:[
+['What does yield create?',['A class','A generator','A thread','A list'],1,'Values are produced lazily.'],
+['What is wrong with def add(item, items=[])?',['Nothing','The default list is shared between calls','Lists cannot be arguments','It is a syntax error'],1,'Use None and create a new list inside.'],
+['A decorator is…',['A CSS class','A function that wraps another function','A database index','A type hint'],1,'Used for logging, caching, auth.'],
+['What does a with block guarantee?',['Faster code','Cleanup runs even if an error happens','Parallel execution','Type checking'],1,'Files close, locks release.'],
+['Which is immutable?',['list','dict','tuple','set'],2,'Tuples can be dict keys.'],
+['Lookup in a set is on average…',['O(n)','O(1)','O(log n)','O(n²)'],1,'Hash-based.']]},
+ml:{quiz:[
+['Precision answers…',['Of real positives, how many we found','Of predicted positives, how many were right','Overall accuracy','Training speed'],1,'Recall is the other one.'],
+['Fit a scaler on…',['The whole dataset','The training data only','The test data only','Production data'],1,'Otherwise test information leaks into training.']]},
+da:{quiz:[
+['A pivot table is used to…',['Write SQL','Summarise data by groups quickly','Draw logos','Send emails'],1,'Rows, columns, values, filters.'],
+['Which SQL function ranks rows within groups?',['SUM','ROW_NUMBER() OVER (PARTITION BY …)','COUNT','LIKE'],1,'Useful for top-N per group.'],
+['Which chart is best for a trend over months?',['Pie chart','Line chart','Donut chart','Table only'],1,'Lines show change over time.'],
+['A star schema has…',['Only one table','A fact table linked to dimension tables','No relationships','Only views'],1,'Facts hold events; dimensions describe them.'],
+['COUNT(DISTINCT user_id) gives…',['Total rows','Unique users','Average users','Null users'],1,'Duplicates are counted once.'],
+['Before sharing numbers you should…',['Round everything to zero','Reconcile totals with a known figure','Delete outliers','Skip checks'],1,'Trust is easy to lose.']]},
+llm:{quiz:[
+['Roughly how many English words is one token?',['10','About ¾ of a word','Exactly 1','100'],1,'Tokens are often word pieces.'],
+['What is the context window?',['The browser size','The maximum tokens the model can consider at once','Training data size','GPU memory'],1,'Includes instructions, history and the answer.'],
+['Few-shot prompting means…',['Using fewer GPUs','Giving a few examples in the prompt','Short answers only','Training for a few epochs'],1,'Examples steer format and style.'],
+['RLHF stands for…',['Rapid learning for humans','Reinforcement learning from human feedback','Random layer hidden filtering','Recursive language heuristics'],1,'Aligns models with human preferences.'],
+['An LLM-as-judge should be…',['Trusted blindly','Checked against human ratings','Used without a rubric','Avoided always'],1,'Judges have biases.'],
+['Why is GPU memory a limit for large models?',['GPUs are slow','All weights must fit in fast memory','CPUs are faster','Models use no memory'],1,'A 70B model at 16-bit needs about 140 GB.']]},
+gen:{quiz:[
+['In RAG, retrieval happens…',['During training','At question time','Never','Only on GPUs'],1,'Fresh documents without retraining.'],
+['A typical chunk size for RAG is…',['5 tokens','300–800 tokens','1 million tokens','One page per word'],1,'Tune it with an evaluation set.'],
+['Diffusion models create images by…',['Copying photos','Removing noise step by step','Drawing vectors','Searching the web'],1,'Guided by the text prompt.'],
+['LoRA fine-tuning trains…',['All weights','Small added matrices while base weights stay frozen','Only the tokenizer','Nothing'],1,'Cheaper and smaller to store.'],
+['Prompt injection is…',['A faster prompt','Untrusted text trying to override instructions','A type of embedding','A GPU error'],1,'Treat outside content as data.'],
+['Speech-to-text, LLM, text-to-speech is the pipeline for…',['Image generation','Voice assistants','Database backups','SEO'],1,'Or a direct speech-to-speech model.']]},
+ag:{quiz:[
+['MCP servers expose…',['Only images','Tools (and resources) that AI apps can use','GPU drivers','DNS records'],1,'A standard way to plug tools into agents.'],
+['A good guardrail for risky agent actions?',['Unlimited retries','Human approval before irreversible actions','Higher temperature','Hiding logs'],1,'Keep people in control.']]},
+sd:{quiz:[
+['Consistent hashing helps when…',['Adding or removing shards','Encrypting data','Rendering pages','Writing CSS'],0,'Less data needs to move.'],
+['301 vs 302 redirect for a URL shortener with click analytics?',['301 always','302, so every click reaches you','Neither','404'],1,'Browsers cache 301s.'],
+['Replication lag can cause…',['Faster writes','Users briefly seeing stale data','Lost tables','DNS errors'],1,'Read your own writes from the primary.'],
+['A CDN mainly reduces…',['Database size','Latency for static content','Code complexity','Number of users'],1,'Content served near users.']]},
+arch:{quiz:[
+['A Backend-for-Frontend (BFF) is…',['A database','An API layer shaped for one client type','A CSS framework','A test tool'],1,'Web and mobile can each have one.'],
+['CQRS separates…',['Frontend and backend','Write models from read models','Dev and prod','HTML and CSS'],1,'Reads come from optimised views.'],
+['Strangler fig pattern is used to…',['Speed up queries','Gradually replace a legacy system','Encrypt traffic','Write tests'],1,'Route traffic piece by piece.'],
+['An ADR records…',['API keys','An architecture decision and its context','Server logs','User passwords'],1,'So the reasoning survives.']]},
+ops:{quiz:[
+['A canary release sends…',['All traffic at once','A small share of traffic to the new version first','Traffic to staging only','No traffic'],1,'Increase as metrics stay healthy.'],
+['Terraform state should be stored…',['On one laptop','Remotely with locking','In the Docker image','In Slack'],1,'Prevents conflicting changes.']]},
+cert:{quiz:[
+['AWS shared responsibility: who patches the guest OS on an EC2 instance?',['AWS','The customer','Nobody','The ISP'],1,'AWS secures the underlying infrastructure.'],
+['Which AWS service is serverless compute?',['EC2','Lambda','RDS','S3'],1,'You pay per invocation.'],
+['Multi-AZ deployments improve…',['Cost only','Availability','Code quality','DNS speed'],1,'Survive a data-centre failure.'],
+['Azure RBAC controls…',['Billing currency','Who can do what on which resources','VM speed','Region names'],1,'Role-based access control.'],
+['An Azure resource group is…',['A user group','A container for related resources','A database','A network'],1,'Manage lifecycle and access together.'],
+['SaaS example?',['Azure VMs','Microsoft 365','Kubernetes','A raw VPC'],1,'A finished application you just use.']]},
+sec:{quiz:[
+['Symmetric encryption uses…',['A public and private key','One shared secret key','No key','A hash only'],1,'Fast; AES is the common choice.'],
+['STRIDE is used for…',['Load testing','Threat modelling','Writing CSS','Deploying apps'],1,'Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation.']]},
+qa:{quiz:[
+['Pairwise testing aims to…',['Test every combination','Cover every pair of values with fewer tests','Test only one browser','Skip edge cases'],1,'Most bugs come from pairs of factors.'],
+['A good bug report must include…',['Only a title','Steps to reproduce, expected and actual result','The tester’s salary','Only a screenshot'],1,'So developers can reproduce it.'],
+['Gherkin scenarios use…',['SELECT / FROM / WHERE','Given / When / Then','if / else / end','Try / Catch'],1,'Readable by business and tech.'],
+['Soak testing finds…',['Typos','Memory leaks over long runs','CSS bugs','Wrong colours'],1,'Run for hours at steady load.']]},
+unit:{quiz:[
+['A spy…',['Replaces a database','Records how it was called','Measures coverage','Deploys code'],1,'Check calls after the test.'],
+['pytest parametrize is used to…',['Run the same test with many inputs','Mock a function','Measure speed','Deploy apps'],0,'Great for boundary values.'],
+['Mutation testing checks…',['Server uptime','Whether tests catch small code changes','UI colours','Network speed'],1,'Surviving mutants = weak tests.'],
+['Branch coverage is stronger than line coverage because…',['It is faster','It checks both sides of conditions','It ignores tests','It counts files'],1,'An if can run without testing its else.'],
+['In JUnit with Mockito, when(...).thenReturn(...) creates…',['A real database','A stubbed response','A new thread','A report'],1,'verify() checks calls.'],
+['Snapshot tests should be…',['Used for everything','Small and intentional','Never reviewed','Huge'],1,'Large snapshots break on any change.']]},
+auto:{quiz:[
+['Playwright assertions like toBeVisible…',['Run once','Retry until they pass or time out','Need sleeps','Only work in Chrome'],1,'Web-first assertions remove manual waits.'],
+['Selenium Manager (Selenium 4.6+) …',['Writes tests','Downloads the right browser driver automatically','Runs CI','Generates reports'],1,'No more manual chromedriver setup.'],
+['Which runs inside the browser with JS/TS only?',['Selenium','Cypress','Appium','JMeter'],1,'Playwright and Selenium support more languages.'],
+['Data-driven testing means…',['Testing databases only','Running the same test with many data sets','Random testing','Manual testing'],1,'Separate data from logic.'],
+['Best Appium locator, usually?',['Absolute XPath','Accessibility id','Screen coordinates','Colour'],1,'Stable and helps accessibility.'],
+['What should a smoke suite do in CI?',['Test everything for hours','Quickly check critical paths on every change','Replace unit tests','Run once a year'],1,'Full regression can run nightly.']]},
+ent:{quiz:[
+['Salesforce permission sets…',['Replace all security','Add permissions on top of a profile','Delete users','Store data'],1,'Recommended way to grant access.'],
+['SOQL is…',['A Salesforce query language','A ServiceNow table','An SAP module','A CSS tool'],0,'Like SQL for Salesforce objects.'],
+['In ServiceNow, server-side scripts query records with…',['jQuery','GlideRecord','SOQL','LINQ'],1,'gr.addQuery(), gr.query(), gr.next().'],
+['ITIL change types include…',['Standard, normal, emergency','Red, green, blue','Small, large','Public, private'],0,'Normal changes go to the CAB.'],
+['SAP FI handles…',['Sales','Financial accounting','Production','HR only'],1,'CO handles controlling and costs.'],
+['SAP’s modern user interface is…',['Fiori','Lightning','Material','Bootstrap'],0,'Role-based web and mobile apps.']]},
+pm:{quiz:[
+['An MVP is…',['The full product','The smallest thing that tests your riskiest assumption','A marketing video','A pricing plan'],1,'Learn before building more.'],
+['AARRR stands for…',['Acquisition, Activation, Retention, Referral, Revenue','Agile, API, React, Redux, Rust','Ask, Act, Repeat, Review, Release','Alpha, Admin, Root, Read, Run'],0,'The "pirate metrics" funnel.'],
+['Guardrail metrics in an experiment…',['Replace the main metric','Catch harmful side effects','Measure page colour','Are optional always'],1,'Don’t win one number by breaking another.'],
+['A user story format is…',['As a … I want … so that …','SELECT … FROM …','Given only','if … then … else'],0,'Plus acceptance criteria.'],
+['Outcome vs output: an outcome is…',['A shipped feature','A change in user behaviour or business result','A meeting','A design file'],1,'Outputs are what you ship.'],
+['Now / next / later roadmaps avoid…',['Priorities','Promising exact far-off dates','Goals','Users'],1,'Dates only firm for "now".']]},
+net:{quiz:[
+['How many usable hosts in a /24?',['254','256','255','128'],0,'256 addresses minus network and broadcast.'],
+['Which protocol prevents switching loops?',['OSPF','STP','DHCP','NAT'],1,'Spanning Tree Protocol.'],
+['A trunk link carries…',['One VLAN','Many VLANs with tags','Only voice','Only internet traffic'],1,'802.1Q tagging.'],
+['A default route is written as…',['0.0.0.0/0','255.255.255.255/32','127.0.0.1/8','10.0.0.0/8'],0,'Gateway of last resort.'],
+['ACLs are processed…',['Randomly','Top to bottom, first match wins','Bottom to top','All rules at once'],1,'Implicit deny at the end.'],
+['DNS record type for an alias?',['A','MX','CNAME','PTR'],2,'A maps a name to an IPv4 address.']]},
+hr:{quiz:[
+['A strong resume bullet includes…',['"Responsible for…"','A result with a number','Your hobbies','A photo'],1,'Accomplished X, measured by Y, by doing Z.'],
+['ATS-friendly resumes use…',['Complex tables and graphics','A simple single-column layout','Images of text','Many fonts'],1,'Systems parse plain structure best.'],
+['When asked about salary expectations, you should…',['Refuse to answer','Give a researched range','Ask for double','Say any amount is fine'],1,'Base it on market data.'],
+['Good question to ask an interviewer?',['How many leaves do I get, first thing','What does success look like in six months?','Nothing','Can I start late?'],1,'Shows genuine interest.'],
+['Your LinkedIn headline should show…',['Only "Student"','Your role and key skills','Your phone number','A quote'],1,'Recruiters search by it.'],
+['In STAR, "I" instead of "we" shows…',['Arrogance','Your own contribution','Bad grammar','Team failure'],1,'Interviewers assess you, not the team.']]},
+cap:{quiz:[
+['In the AI tutor app, the frontend calls…',['The LLM directly','The FastAPI backend','The database','The vector DB'],1,'Keys and logic stay on the server.'],
+['The vector database in the tutor stores…',['User passwords','Embeddings of lesson chunks','Images','Logs'],1,'Used for retrieval.'],
+['Why load the student’s level from PostgreSQL?',['To slow the app','To tailor answers to their progress','For billing only','To train the model'],1,'Personal context helps.'],
+['Best place to rate-limit the tutor endpoint?',['In the browser','On the backend, per user','In the vector DB','Nowhere'],1,'Controls cost and abuse.'],
+['Thumbs up/down feedback is useful for…',['Decoration','Building a test set and improving prompts','Faster GPUs','DNS'],1,'Real failures become test cases.'],
+['Where should you deploy the React frontend?',['Inside the database','A CDN-backed host like Vercel','On the GPU','In the LLM'],1,'Backend goes to a server host like Render.']]}
+}
+};
